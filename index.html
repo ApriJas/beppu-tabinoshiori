@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#263c5e">
+<title>大分・別府 家族旅行のしおり</title>
+<style>
+:root{
+  --kinari:#fbf4e6;      /* 生成り */
+  --kinari-deep:#f2e6cf;
+  --yuge:#fffdf8;        /* 湯けむりの白 */
+  --shu:#b93d24;         /* 朱 */
+  --shu-pale:#f8e0d4;
+  --ai:#263c5e;          /* 藍 */
+  --ai-mid:#4d6a90;
+  --ai-pale:#dfe7ee;
+  --sumi:#3a322c;        /* 墨 */
+  --sumi-soft:#6b5d52;
+  --line:#e0d0b4;
+  --mincho:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP","MS PMincho",serif;
+  --gothic:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic Medium","Noto Sans JP","Noto Sans CJK JP",Meiryo,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;background:var(--kinari);color:var(--sumi);
+  font-family:var(--gothic);font-size:16px;line-height:1.75;
+  line-break:strict;overflow-wrap:anywhere;word-break:auto-phrase;text-wrap:pretty;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+h1,h2,h3,p,ul,ol,dl,dd,table{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--mincho);font-weight:600;line-height:1.4;text-wrap:balance}
+svg{display:block}
+.nb{white-space:nowrap}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ---------- 表紙 ---------- */
+.cover{
+  position:relative;overflow:hidden;color:var(--yuge);
+  background:linear-gradient(#263c5e 0%,#3d5880 38%,#8d8fa5 62%,#eab596 80%);
+}
+.cover-text{
+  max-width:680px;margin:0 auto;
+  padding:calc(36px + env(safe-area-inset-top)) 26px 0;
+  display:flex;flex-direction:row-reverse;justify-content:space-between;gap:16px;
+}
+.cover h1{
+  writing-mode:vertical-rl;white-space:nowrap;
+  font-size:clamp(2.1rem,10vw,3.5rem);line-height:1.45;letter-spacing:.06em;
+}
+.cover h1 span{display:block}
+.cover h1 .sub{font-size:.8em;padding-top:1.6em}
+.cover-side{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.stamp{
+  width:92px;height:92px;border-radius:50%;background:var(--shu);
+  display:grid;place-content:center;text-align:center;
+  font-family:var(--mincho);font-weight:600;font-size:1.3rem;line-height:1.25;
+  box-shadow:inset 0 0 0 4px var(--shu),inset 0 0 0 5.5px rgba(255,253,248,.8);
+}
+.cover-date{font-family:var(--mincho);line-height:1.5}
+.cover-date .y{display:block;font-size:1rem}
+.cover-date .d{display:block;font-size:clamp(1.25rem,5.6vw,1.7rem);white-space:nowrap}
+.cover-who{font-size:.9rem;line-height:1.7}
+.cover-art{width:100%;max-width:760px;margin:-34px auto 0;height:auto;overflow:visible}
+.cover-wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:26px}
+.puff{transform-box:fill-box;transform-origin:50% 100%;animation:sway 9s ease-in-out infinite alternate}
+.puff.b{animation-duration:12s;animation-delay:-5s}
+.puff.c{animation-duration:14s;animation-delay:-9s}
+@keyframes sway{
+  from{transform:skewX(-5deg) scaleY(.97);opacity:.72}
+  to{transform:skewX(6deg) scaleY(1.04);opacity:1}
+}
+
+/* ---------- 共通レイアウト ---------- */
+main{max-width:680px;margin:0 auto;padding:0 20px}
+section{padding:44px 0 8px;scroll-margin-top:0}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.sec-head h2{font-size:1.5rem;color:var(--ai)}
+.sec-head .date{display:block;font-family:var(--gothic);font-weight:400;font-size:.88rem;color:var(--sumi-soft)}
+.badge{
+  flex:none;width:62px;height:62px;border-radius:50%;
+  display:grid;place-content:center;text-align:center;
+  background:var(--ai);color:var(--yuge);
+  font-family:var(--mincho);font-weight:600;font-size:1rem;line-height:1.2;
+  box-shadow:inset 0 0 0 3px var(--ai),inset 0 0 0 4px rgba(255,253,248,.7);
+}
+.badge.shu{background:var(--shu);box-shadow:inset 0 0 0 3px var(--shu),inset 0 0 0 4px rgba(255,253,248,.7)}
+.badge svg{width:36px;height:36px}
+
+.toc{display:grid;grid-template-columns:repeat(3,1fr);padding-top:26px}
+.toc a{
+  color:var(--ai);text-decoration:none;text-align:center;font-family:var(--mincho);font-weight:600;
+  padding:10px 2px;border-bottom:2px solid var(--line);
+}
+.toc a:hover{border-color:var(--shu);color:var(--shu)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ai-mid);outline-offset:3px;border-radius:6px}
+
+/* ---------- 今回の楽しみ ---------- */
+.concert{
+  background:var(--yuge);border:1.5px solid var(--shu);border-radius:18px;
+  padding:20px 20px 18px;
+}
+.concert .lead{color:var(--shu);font-size:.88rem;font-weight:600}
+.concert h3{font-size:1.28rem;margin:2px 0 8px}
+.status{margin-top:14px;padding-top:14px;border-top:1.5px dashed var(--line);display:flex;gap:14px;align-items:center}
+.status strong{color:var(--shu)}
+.oubo{
+  flex:none;width:58px;height:58px;border-radius:50%;border:2px solid var(--shu);color:var(--shu);
+  display:grid;place-content:center;text-align:center;transform:rotate(-8deg);
+  font-family:var(--mincho);font-weight:600;font-size:.95rem;line-height:1.2;
+}
+.places{margin-top:22px;display:grid;gap:18px}
+.places h3{font-size:1.12rem;color:var(--ai)}
+.places .kind{
+  font-family:var(--gothic);font-size:.8rem;font-weight:600;color:var(--yuge);background:var(--ai);
+  border-radius:99px;padding:2px 11px;margin-right:8px;vertical-align:.12em;white-space:nowrap;
+}
+.places p{margin-top:4px}
+.places small{display:block;font-size:.88rem;color:var(--sumi-soft)}
+
+/* ---------- タブ ---------- */
+.plan-lead{margin:34px 0 12px;font-family:var(--mincho);font-weight:600;font-size:1.15rem;color:var(--ai)}
+.tabs{display:none}
+.js .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tabs button{
+  font:inherit;color:var(--ai);background:var(--kinari-deep);cursor:pointer;
+  border:1.5px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;
+  padding:9px 2px 10px;line-height:1.35;min-height:62px;
+  -webkit-tap-highlight-color:transparent;
+}
+.tabs button b{display:block;font-family:var(--mincho);font-size:1.25rem}
+.tabs button span{font-size:.84rem}
+.tabs button[aria-selected="true"]{background:var(--ai);border-color:var(--ai);color:var(--yuge)}
+.panel{background:var(--yuge);border:1.5px solid var(--line);border-radius:18px;padding:20px 16px 18px;margin-bottom:16px}
+.js .panel{border-top:4px solid var(--ai);border-radius:0 0 18px 18px;margin-bottom:0}
+.panel h3{font-size:1.12rem;color:var(--ai);margin-bottom:14px}
+
+/* ---------- タイムライン ---------- */
+.tl li{
+  position:relative;display:grid;grid-template-columns:4.1em 1fr;column-gap:34px;
+  padding-bottom:18px;
+}
+.tl li::before{ /* 縦線 */
+  content:"";position:absolute;left:calc(4.1em + 16px);top:14px;bottom:-14px;width:2px;background:var(--line);
+}
+.tl li:last-child{padding-bottom:0}
+.tl li:last-child::before{display:none}
+.tl li::after{ /* 丸マーカー */
+  content:"";position:absolute;left:calc(4.1em + 10px);top:7px;width:14px;height:14px;border-radius:50%;
+  background:var(--yuge);border:3px solid var(--ai-mid);
+}
+.tl li.main::after{left:calc(4.1em + 7px);top:4px;width:20px;height:20px;background:var(--shu);border-color:var(--shu-pale)}
+.tl .t{font-family:var(--mincho);font-weight:600;color:var(--ai);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl .t i{display:block;font-style:normal;font-size:.86em;line-height:1.3}
+.tl .main .t,.tl .main b{color:var(--shu)}
+.tl small{display:block;font-size:.88rem;line-height:1.65;color:var(--sumi-soft)}
+.memo{
+  margin-top:18px;padding:11px 14px;border-radius:12px;background:var(--shu-pale);font-size:.94rem;line-height:1.7;
+}
+.memo b{color:var(--shu);margin-right:.5em}
+.tl .memo{margin-top:8px}
+#day2 .tl{background:var(--yuge);border:1.5px solid var(--line);border-radius:18px;padding:20px 16px}
+
+.memo.fix{background:var(--shu);color:var(--yuge);font-weight:600}
+.memo.fix b{display:block;color:inherit;font-family:var(--mincho);font-size:1.1rem;margin:0}
+
+/* ---------- 散策候補 ---------- */
+.intro{margin-bottom:18px}
+.spots{display:grid;gap:14px}
+.spots li{background:var(--yuge);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px}
+.spots h3{font-size:1.12rem;color:var(--ai);margin-bottom:4px}
+.spots dl,.facts{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:4px}
+.spots dl{margin-top:10px;padding-top:10px;border-top:1.5px dashed var(--line);font-size:.92rem;line-height:1.65}
+.spots dt{color:var(--shu);font-weight:600;white-space:nowrap}
+
+/* ---------- お宿 ---------- */
+.scenes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 6px}
+.scenes figure{margin:0}
+.scenes figure:first-child{grid-column:1/-1}
+.scenes svg{width:100%;height:auto;border-radius:16px}
+.scenes figcaption{font-size:.88rem;color:var(--sumi-soft);margin-top:4px;line-height:1.5}
+.site{
+  display:block;margin:18px 0 4px;padding:12px 16px;border-radius:99px;text-align:center;
+  background:var(--ai);color:var(--yuge);text-decoration:none;font-weight:600;
+}
+.site:hover{background:var(--ai-mid)}
+.site .url{display:none}
+.facts{gap:0}
+.facts dt,.facts dd{padding:10px 0;border-bottom:1.5px dashed var(--line)}
+.facts dt{padding-right:18px;font-family:var(--mincho);font-weight:600;color:var(--ai);white-space:nowrap}
+.map{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border-radius:16px}
+.map text{font-family:var(--gothic);font-size:13px;font-weight:600;fill:var(--sumi)}
+.map .s{font-size:11.5px;font-weight:400;fill:var(--sumi-soft)}
+.places a,.tl a{color:var(--ai)}
+
+/* ---------- 予算 ---------- */
+table{width:100%;border-collapse:collapse}
+th,td{padding:13px 0;border-bottom:1.5px dashed var(--line);vertical-align:top;text-align:left;font-weight:400}
+thead th{padding:0 0 6px;font-size:.84rem;color:var(--sumi-soft);border-bottom:2px solid var(--ai)}
+tbody th b{display:block;font-family:var(--mincho);font-size:1.05rem;color:var(--ai)}
+tbody th span{display:block;font-size:.88rem;color:var(--sumi-soft);line-height:1.6}
+td,thead th:last-child{text-align:right;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
+td{font-weight:600}
+td span{display:block}
+tfoot th,tfoot td{border-bottom:0;padding:12px 0 0}
+tfoot tr+tr th,tfoot tr+tr td{padding-top:4px}
+tfoot tr:first-child>*{border-top:2px solid var(--ai)}
+tfoot td{color:var(--shu);font-family:var(--mincho);font-size:1.08rem}
+.fine{font-size:.86rem;color:var(--sumi-soft);margin-top:12px;line-height:1.7}
+
+/* ---------- 持ち物 ---------- */
+.sub-h{font-size:1.12rem;color:var(--ai);margin:24px 0 6px}
+.sec-head+.sub-h{margin-top:0}
+.checks label{
+  display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;cursor:pointer;
+  padding:11px 0;border-bottom:1.5px dashed var(--line);-webkit-tap-highlight-color:transparent;
+}
+.checks input{
+  appearance:none;-webkit-appearance:none;margin:0;width:28px;height:28px;border-radius:50%;
+  border:2px solid var(--ai-mid);background:var(--yuge) center/18px no-repeat;cursor:pointer;
+}
+.checks input:checked{
+  background-color:var(--shu);border-color:var(--shu);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23fffdf8' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 9.5l3.7 3.7L14.5 5'/%3E%3C/svg%3E");
+}
+.checks input:checked+span{color:var(--sumi-soft);text-decoration:line-through;text-decoration-color:var(--shu)}
+.checks small{display:block;font-size:.88rem;color:var(--sumi-soft);line-height:1.6}
+.tips li{position:relative;padding:7px 0 7px 24px}
+.tips li::before{content:"";position:absolute;left:4px;top:1.15em;width:9px;height:9px;border-radius:50%;background:var(--shu)}
+
+/* ---------- 奥付 ---------- */
+footer{margin-top:52px;background:var(--ai);color:var(--yuge);text-align:center;position:relative;padding:58px 20px calc(34px + env(safe-area-inset-bottom))}
+footer .top-wave{position:absolute;left:0;top:-1px;width:100%;height:26px}
+footer .troop{width:190px;margin:0 auto 12px}
+footer p{font-family:var(--mincho);font-weight:600;font-size:1.15rem}
+
+@media (min-width:600px){
+  .cover-text{padding-top:56px}
+  .cover-art{margin-top:-90px}
+  .tl li{column-gap:44px}
+  .panel,#day2 .tl{padding:26px 28px}
+  .spots{grid-template-columns:1fr 1fr}
+}
+@media (max-width:350px){
+  main{padding:0 14px}
+  .cover-text{padding-left:18px;padding-right:18px}
+  .tl li{column-gap:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  .puff{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- 印刷（A4縦） ---------- */
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  body{font-size:10pt;line-height:1.5;background:var(--kinari)}
+  main{max-width:none;padding:0 2mm}
+  .toc,.tabs,.js .tabs{display:none}
+  .puff{animation:none}
+  section{padding:5mm 0 0}
+  small,.tl small,.places small,.sec-head .date,tbody th span,.checks small,.fine{font-size:.88em;line-height:1.5}
+  .cover{border-radius:5mm}
+  .cover-text{max-width:none;padding:9mm 14mm 0}
+  .cover h1{font-size:29pt}
+  .cover-date .d{font-size:17pt}
+  .cover-art{width:128mm;margin-top:-24mm}
+  .sec-head{margin-bottom:3mm;break-after:avoid}
+  .badge{width:50px;height:50px;font-size:.9rem;line-height:1.1}
+  .badge svg{width:30px;height:30px}
+  .sec-head h2{font-size:15pt}
+  .concert{padding:4mm 5mm}
+  .status{margin-top:3mm;padding-top:3mm}
+  .sub-h{margin:4mm 0 1mm}
+  .memo,.tl .memo{padding:1.5mm 3mm;margin-top:1.5mm;font-size:9.5pt;line-height:1.5}
+  td br{display:none}
+  h3,.plan-lead{break-after:avoid}
+  .concert,.panel,.tl li,.memo,tr,.places>div,.checks li,.tips li,footer{break-inside:avoid}
+  .places{grid-template-columns:1fr 1fr;gap:6mm;margin-top:5mm}
+  .page{break-before:page;padding-top:2mm}
+
+  /* 全パターンを横並びで表示 */
+  .plan-lead{margin:0 0 3mm}
+  .panels{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+  .panel,.js .panel,.js .panel[hidden]{
+    display:block!important;margin:0;padding:4mm 3mm;border:1.2px solid var(--line);border-top:4px solid var(--ai);border-radius:0 0 4mm 4mm;
+  }
+  .panel h3{font-size:11.5pt;margin-bottom:3mm}
+  .panel .tl{font-size:9.5pt}
+  .panel .tl li{column-gap:22px;padding-bottom:3mm;grid-template-columns:3.7em 1fr}
+  .panel .tl li::before{left:calc(3.7em + 10px)}
+  .panel .tl li::after{left:calc(3.7em + 6px);top:4px;width:10px;height:10px;border-width:2px}
+  .panel .tl li.main::after{left:calc(3.7em + 4px);top:2px;width:14px;height:14px}
+  .panel .memo{font-size:9.5pt;padding:2.5mm 3mm;margin-top:3mm}
+  #day2 .tl{padding:4mm 5mm}
+  #day2 .tl li{padding-bottom:2mm}
+  th,td{padding:1.4mm 0}
+  .checks label{padding:1.3mm 0}
+  .checks ul{display:grid;grid-template-columns:1fr 1fr;column-gap:8mm}
+  .checks input{width:20px;height:20px}
+  .tips li{padding-top:1mm;padding-bottom:1mm}
+  .tips li::before{top:.75em}
+  footer{display:none}
+  .memo.fix b{display:inline;font-size:1em;margin-right:.6em}
+  .intro{margin-bottom:3mm}
+  .spots{grid-template-columns:1fr 1fr;gap:2.5mm}
+  .spots li{padding:2mm 3.5mm;border-radius:3mm;font-size:9.5pt}
+  .spots h3{margin-bottom:0;font-size:11.5pt}
+  .spots dl{margin-top:1mm;padding-top:1mm;row-gap:0;font-size:9pt;line-height:1.45}
+  .scenes{grid-template-columns:repeat(3,1fr);gap:4mm}
+  .scenes figure:first-child{grid-column:auto}
+  .scenes .wide{aspect-ratio:160/120}
+  .site{display:inline-block;margin:3mm 0 0;padding:1.5mm 5mm}
+  .site .url{display:inline;font-weight:400;margin-left:.6em}
+  .facts dt,.facts dd{padding-top:1mm;padding-bottom:1mm}
+  #day2 .tl small{display:inline;margin-right:.8em}
+  #day2 .tl b+small,#day2 .tl small:first-child{margin-left:.8em}
+  #day2 .tl{padding-top:3mm;padding-bottom:3mm}
+  .map{width:108mm;max-width:none}
+  .spots li,.scenes,.map,.facts{break-inside:avoid}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <symbol id="saru" viewBox="0 0 60 56" overflow="visible">
+      <circle cx="7" cy="30" r="7" fill="#9b6f4e"/><circle cx="7" cy="30" r="3.6" fill="#f0b9a0"/>
+      <circle cx="53" cy="30" r="7" fill="#9b6f4e"/><circle cx="53" cy="30" r="3.6" fill="#f0b9a0"/>
+      <ellipse cx="30" cy="29" rx="23" ry="24" fill="#9b6f4e"/>
+      <path d="M30 19c5-7 19-3 17 10-1 13-8 20-17 20s-16-7-17-20c-2-13 12-17 17-10z" fill="#f3bfa6"/>
+      <path d="M19.500 30q3-4 6 0M34.500 30q3-4 6 0" fill="none" stroke="#3a322c" stroke-width="2.200" stroke-linecap="round"/>
+      <ellipse cx="17.500" cy="36" rx="3.600" ry="2.400" fill="#e58a72"/><ellipse cx="42.500" cy="36" rx="3.600" ry="2.400" fill="#e58a72"/>
+      <path d="M26 39q4 4 8 0" fill="none" stroke="#3a322c" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="yu" viewBox="0 0 36 36">
+      <g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round">
+        <path d="M8 17c-6 5-3 13 10 13s16-8 10-13"/>
+        <path d="M12 21c-3-4 3-6 0-11M18 22c-3-5 3-8 0-15M24 21c-3-4 3-6 0-11"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="cover">
+  <div class="cover-text">
+    <h1><span>大分・別府</span> <span class="sub">家族旅行のしおり</span></h1>
+    <div class="cover-side">
+      <div class="stamp">1泊<br>2日</div>
+      <p class="cover-date"><span class="y">2027年</span><span class="d">2月20日（土）</span><span class="d">〜21日（日）</span></p>
+      <p class="cover-who">家族4人<br>大人2人・4歳・1歳</p>
+    </div>
+  </div>
+
+  <svg class="cover-art" viewBox="0 0 400 270" role="img" aria-label="湯けむりの立ちのぼる温泉街と、桶のお風呂につかる4匹のおさるの家族">
+    <!-- 山なみ -->
+    <path d="M-1400 190H-200L-60 130 20 158 92 104q14-9 28 0l58 48 62-34q12-6 24 1l70 45 60-30 200 70H1800v80H-1400z" fill="#7f8aa6" opacity=".75"/>
+    <path d="M-1400 214H-200q120-50 240-24t190-6 170 6 200 10H1800v80H-1400z" fill="#566a8c"/>
+    <!-- 湯けむり（奥） -->
+    <g fill="none" stroke="#fffdf8" stroke-linecap="round">
+      <g class="puff b" opacity=".8"><path d="M62 178c-15-20 13-34 0-56s10-32 2-50" stroke-width="13" opacity=".5"/><path d="M70 178c-9-16 13-28 4-46" stroke-width="9" opacity=".6"/></g>
+      <g class="puff c"><path d="M334 176c-16-22 14-38 0-62s12-34 0-54" stroke-width="15" opacity=".5"/><path d="M345 176c-10-18 12-30 2-50" stroke-width="9" opacity=".55"/></g>
+      <g class="puff"><path d="M136 180c-9-14 9-25 0-40s6-20 0-32" stroke-width="9" opacity=".5"/></g>
+    </g>
+    <!-- 宿の屋根なみ -->
+    <g>
+      <path d="M28 196h84v40H28z" fill="#f2e6cf"/><path d="M16 198q14-4 20-20h68q6 16 20 20z" fill="#263c5e"/>
+      <path d="M40 206h16v14H40zM62 206h16v14H62zM84 206h16v14H84z" fill="#f3b562"/>
+      <path d="M48 206v14M70 206v14M92 206v14" stroke="#8a5a3a" stroke-width="1.500"/>
+      <path d="M296 192h78v44h-78z" fill="#f2e6cf"/><path d="M284 194q14-4 20-20h62q6 16 20 20z" fill="#263c5e"/>
+      <path d="M308 202h16v14h-16zM346 202h16v14h-16z" fill="#f3b562"/>
+      <path d="M316 202v14M354 202v14" stroke="#8a5a3a" stroke-width="1.500"/>
+      <path d="M327 202h16v13h-16z" fill="#b93d24"/><path d="M335 202v13" stroke="#fffdf8" stroke-width="1"/>
+    </g>
+    <!-- 地面 -->
+    <path d="M-1400 232H-200q200-14 400-6t400 2H1800v60H-1400z" fill="#f2e6cf"/>
+    <!-- 桶風呂の湯けむり -->
+    <g fill="none" stroke="#fffdf8" stroke-linecap="round">
+      <g class="puff c"><path d="M158 176c-12-18 12-30 0-48s8-24 0-40" stroke-width="12" opacity=".55"/></g>
+      <g class="puff b"><path d="M206 164c-13-20 13-33 0-53s9-28 0-46" stroke-width="15" opacity=".6"/></g>
+      <g class="puff"><path d="M250 176c-11-17 11-28 0-45s8-22 0-36" stroke-width="11" opacity=".55"/></g>
+    </g>
+    <!-- おさるの家族 -->
+    <ellipse cx="200" cy="205" rx="72" ry="11" fill="#cfe3e6"/>
+    <use href="#saru" x="133" y="161" width="46" height="43"/>
+    <use href="#saru" x="221" y="161" width="46" height="43"/>
+    <use href="#saru" x="177" y="175" width="33" height="31"/>
+    <use href="#saru" x="203" y="183" width="25" height="23"/>
+    <path d="M143 164q13-7 26 0l-2 6q-11-5-22 0z" fill="#fffdf8"/><path d="M231 164q13-7 26 0l-2 6q-11-5-22 0z" fill="#fffdf8"/>
+    <path d="M233 166.500q11-5 22 0" fill="none" stroke="#b93d24" stroke-width="1.600"/><path d="M145 166.500q11-5 22 0" fill="none" stroke="#4d6a90" stroke-width="1.600"/>
+    <!-- 桶 -->
+    <path d="M122 203q78 15 156 0l-7 46q-71 13-142 0z" fill="#c98f5c"/>
+    <path d="M146 207l4 46M172 209l2 46M200 210v46M228 209l-2 46M254 207l-4 46" stroke="#a8713f" stroke-width="1.500"/>
+    <path d="M124 216q76 14 152 0M127 238q73 13 146 0" fill="none" stroke="#8a5a3a" stroke-width="4"/>
+  </svg>
+  <svg class="cover-wave" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 14q25-16 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0v14H0z" fill="#fbf4e6"/>
+  </svg>
+</header>
+
+<main>
+  <nav class="toc" aria-label="もくじ">
+    <a href="#day1">1日目</a><a href="#day2">2日目</a><a href="#walk">散策候補</a><a href="#inn">お宿</a><a href="#budget">予算</a><a href="#items">持ち物</a>
+  </nav>
+
+  <section id="day1">
+    <div class="sec-head">
+      <div class="badge shu" aria-hidden="true">1<br>日目</div>
+      <h2>コンサートと鉄輪温泉<span class="date">2月20日（土）</span></h2>
+    </div>
+
+    <div class="concert">
+      <p class="lead">1日目のメインイベント</p>
+      <h3>「おかあさんといっしょ <span class="nb">ファミリーコンサート」</span><span class="nb">大分公演</span></h3>
+      <p>iichiko総合文化センター <span class="nb">iichikoグランシアタ</span>（大分市）</p>
+      <div class="status">
+        <div class="oubo">応募中</div>
+        <p>当落発表は<strong>2027年1月13日</strong>。午前の部（10:30〜11:30）か午後の部（14:30〜15:30）か、落選かはまだ未定です。</p>
+      </div>
+    </div>
+
+    <div class="places">
+      <div>
+        <h3><span class="kind">お宿</span>旅館 筑新</h3>
+        <p>別府・鉄輪温泉。朝食付きプラン。<small>貸切家族風呂あり。<a href="#inn">お宿の紹介へ</a></small></p>
+      </div>
+      <div>
+        <h3><span class="kind">夕食</span>地熱観光ラボ 縁間（えんま）</h3>
+        <p>足湯テーブルで、蒸したての地獄蒸し。<small>営業 10:00〜22:00（19時以降は早めに閉まる場合あり）</small></p>
+      </div>
+    </div>
+
+    <div class="page">
+      <p class="plan-lead" id="plan-lead">1日目の予定は、当落で3パターン</p>
+      <div class="tabs" role="tablist" aria-labelledby="plan-lead">
+        <button type="button" role="tab" id="tab-a" aria-controls="plan-a" aria-selected="true"><b>A</b><span>午前の部</span></button>
+        <button type="button" role="tab" id="tab-b" aria-controls="plan-b" aria-selected="false" tabindex="-1"><b>B</b><span>午後の部</span></button>
+        <button type="button" role="tab" id="tab-c" aria-controls="plan-c" aria-selected="false" tabindex="-1"><b>C</b><span>落選</span></button>
+      </div>
+
+      <div class="panels">
+        <div class="panel" role="tabpanel" id="plan-a" aria-labelledby="tab-a">
+          <h3>パターンA　<span class="nb">午前の部に当選</span></h3>
+          <ol class="tl">
+            <li><span class="t">7:30</span><div>佐賀出発<small>車で約2時間15分</small></div></li>
+            <li><span class="t">9:45頃</span><div>iichikoグランシアタ到着</div></li>
+            <li class="main"><span class="t">10:30<i>〜11:30</i></span><div><b>コンサート</b></div></li>
+            <li><span class="t">12:00</span><div>大分市内で昼食<small>とり天など</small></div></li>
+            <li><span class="t">13:30</span><div>別府へ移動、鉄輪温泉街を散策<small>湯けむり展望台・足湯。行き先は<a href="#walk">散策候補</a>から</small></div></li>
+            <li><span class="t">15:00</span><div>筑新チェックイン、貸切風呂</div></li>
+            <li><span class="t">17:30</span><div>縁間で地獄蒸しの夕食</div></li>
+            <li><span class="t">19:30</span><div>宿に戻ってお風呂、早めに就寝</div></li>
+          </ol>
+        </div>
+
+        <div class="panel" role="tabpanel" id="plan-b" aria-labelledby="tab-b">
+          <h3>パターンB　<span class="nb">午後の部に当選</span></h3>
+          <ol class="tl">
+            <li><span class="t">9:30</span><div>佐賀出発</div></li>
+            <li><span class="t">12:00頃</span><div>大分市着、昼食</div></li>
+            <li class="main"><span class="t">14:30<i>〜15:30</i></span><div><b>コンサート</b></div></li>
+            <li><span class="t">16:00</span><div>別府へ移動</div></li>
+            <li><span class="t">16:30</span><div>筑新チェックイン</div></li>
+            <li><span class="t">17:30</span><div>縁間で地獄蒸しの夕食</div></li>
+            <li><span class="t">19:30</span><div>宿でお風呂</div></li>
+          </ol>
+          <p class="memo"><b>メモ</b>1歳のお昼寝は車中で</p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="plan-c" aria-labelledby="tab-c">
+          <h3>パターンC　<span class="nb">落選</span></h3>
+          <ol class="tl">
+            <li><span class="t">9:00</span><div>佐賀出発</div></li>
+            <li><span class="t">11:30頃</span><div>別府着、昼食</div></li>
+            <li class="main"><span class="t">午後</span><div><b>地獄めぐりをゆっくり</b><small>海地獄・血の池地獄・龍巻地獄</small></div></li>
+            <li><span class="t">15:00</span><div>筑新チェックイン</div></li>
+            <li><span class="t">17:30</span><div>縁間で地獄蒸しの夕食</div></li>
+          </ol>
+          <p class="memo"><b>メモ</b>2日目はうみたまごと高崎山をゆっくり</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="day2">
+    <div class="sec-head">
+      <div class="badge" aria-hidden="true">2<br>日目</div>
+      <h2>地獄めぐりと海とおさる<span class="date">2月21日（日）</span></h2>
+    </div>
+    <ol class="tl">
+      <li class="main"><span class="t">8:00</span><div><b>筑新で朝食</b><small>和食御膳・部屋食</small><p class="memo fix"><b>朝食は8時固定</b>時間の変更はできないので、8時までに身支度を</p></div></li>
+      <li><span class="t">9:30</span><div>チェックアウト、地獄めぐりを軽く1か所<small>海地獄がおすすめ</small></div></li>
+      <li class="main"><span class="t">11:00</span><div><b>うみたまご 着</b><small>大分マリーンパレス水族館。鉄輪から車で約25分</small><small>入館料：大人3,000円、4歳1,000円、3歳以下無料</small><p class="memo"><b>パフォーマンス</b>セイウチやイルカは午後の回（イルカ14:00など）に合わせる。14:00の回を見るなら、高崎山はそのあと14:30頃から。当日の時刻は公式サイトか館内で確認</p></div></li>
+      <li><span class="t">13:00</span><div>昼食</div></li>
+      <li class="main"><span class="t">14:00</span><div><b>高崎山自然動物園</b><small>うみたまごの向かい。駐車場は共用で420円</small><small>サルッコモノレールで坂を上れる</small><small>入園料：大人500円、未就学児無料</small></div></li>
+      <li><span class="t">15:30</span><div>出発</div></li>
+      <li><span class="t">18:00頃</span><div>佐賀着</div></li>
+    </ol>
+  </section>
+
+  <section id="walk" class="page">
+    <div class="sec-head">
+      <div class="badge shu" aria-hidden="true">散策</div>
+      <h2>鉄輪・別府 <span class="nb">散策候補</span></h2>
+    </div>
+    <p class="intro">パターンAの午後の散策や、時間が余ったときの候補です。全部は回らず、気分と天気で1〜2か所を。</p>
+    <ul class="spots">
+      <li><h3>湯けむり展望台</h3><p>鉄輪の湯けむりを一望できる高台。夕方が特にきれい。無料</p><dl><dt>所要</dt><dd>約15〜20分</dd><dt>子連れ</dt><dd>高台で風が冷たいので、上着を着せてから外へ</dd></dl></li>
+      <li><h3>鉄輪温泉街 湯けむり散策</h3><p>いでゆ坂、共同浴場、蒸し湯の風景を眺めながら歩く</p><dl><dt>所要</dt><dd>約30〜60分</dd><dt>子連れ</dt><dd>坂道が多いので1歳は抱っこ紐で。湯気の出ている所は熱いので手をつなぐ</dd></dl></li>
+      <li><h3>地獄蒸し工房鉄輪</h3><p>温泉の蒸気で食材を蒸す体験。10:00〜19:00、釜の最終受付は18:00</p><dl><dt>所要</dt><dd>約60分（混雑時は待ち時間も）</dd><dt>子連れ</dt><dd>釜と蒸気はとても熱いので、蒸すのは大人の役。夕食も地獄蒸しなので、ここは軽めに</dd></dl></li>
+      <li><h3>海地獄</h3><p>コバルトブルーの池。地獄めぐりの代表</p><dl><dt>所要</dt><dd>約30〜40分</dd><dt>子連れ</dt><dd>池は熱湯なので柵から手を出さない。2日目の朝の1か所にも</dd></dl></li>
+      <li><h3>血の池地獄</h3><p>赤い池。売店の血の池軟膏が名物</p><dl><dt>所要</dt><dd>約20〜30分</dd><dt>子連れ</dt><dd>鉄輪の中心部からは離れているので車で。龍巻地獄とセットに</dd></dl></li>
+      <li><h3>龍巻地獄</h3><p>間欠泉。噴出は約30〜40分間隔</p><dl><dt>所要</dt><dd>約20〜50分（噴出待ちしだい）</dd><dt>子連れ</dt><dd>待つあいだの飲み物やおもちゃがあると安心</dd></dl></li>
+      <li><h3>ひょうたん温泉</h3><p>家族風呂・砂湯・蒸し湯がそろう日帰り入浴</p><dl><dt>所要</dt><dd>約60〜90分</dd><dt>子連れ</dt><dd>家族風呂なら4人で気兼ねなく。砂湯と蒸し湯は、子どもが利用できるか受付で確認</dd></dl></li>
+      <li><h3>別府タワー／別府駅周辺</h3><p>時間が余れば。グルメは、とよ常の天丼や別府冷麺など</p><dl><dt>所要</dt><dd>約60〜90分（食事込み）</dd><dt>子連れ</dt><dd>鉄輪からは車で移動。食事どきは混むので早めの時間に</dd></dl></li>
+    </ul>
+    <p class="fine">所要時間はおおよその目安です。営業時間や料金は、行く前に公式サイトで確認を。</p>
+  </section>
+
+  <section id="inn" class="page">
+    <div class="sec-head">
+      <div class="badge" aria-hidden="true">お宿</div>
+      <h2>お宿の紹介：<span class="nb">旅館 筑新</span></h2>
+    </div>
+    <p class="intro">鉄輪温泉の中心部にある、全7室の小さな旅館。和室でくつろいで、貸切のお風呂に家族4人で入れます。Google口コミは4.4。</p>
+
+    <div class="scenes">
+      <figure>
+        <svg class="wide" viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" role="img" aria-label="湯けむりに包まれた旅館のイラスト">
+          <path fill="#4d6a90" d="M0 0h320v170H0z"/><path d="M0 100l60-40 50 26 62-46 66 44 40-20 42 26v80H0z" fill="#7f8aa6"/>
+          <g fill="none" stroke="#fffdf8" stroke-linecap="round"><g class="puff b"><path d="M64 118c-13-18 12-30 0-50s9-26 1-42" stroke-width="13" opacity=".55"/></g><g class="puff c"><path d="M262 118c-14-20 12-32 0-54s10-26 0-42" stroke-width="14" opacity=".55"/></g></g>
+          <path d="M96 84h128v64H96z" fill="#f2e6cf"/><path d="M80 88q16-5 24-26h112q8 21 24 26z" fill="#263c5e"/><path d="M84 122q10-3 14-12h124q4 9 14 12z" fill="#263c5e"/>
+          <path d="M112 92h24v14h-24zM148 92h24v14h-24zM184 92h24v14h-24zM106 126h30v16h-30zM184 126h30v16h-30z" fill="#f3b562"/>
+          <path d="M124 92v14M160 92v14M196 92v14M121 126v16M199 126v16" stroke="#8a5a3a" stroke-width="1.500"/>
+          <path d="M144 124h32v24h-32z" fill="#8a5a3a"/><path d="M143 124h34v13h-34z" fill="#b93d24"/><path d="M154.300 126v11M165.700 126v11" stroke="#fffdf8"/>
+          <path d="M0 148h320v22H0z" fill="#e0d0b4"/><path d="M146 148h28l12 22h-52z" fill="#fbf4e6"/>
+          <g fill="none" stroke="#fffdf8" stroke-linecap="round"><g class="puff"><path d="M86 152c-9-13 9-22 0-36s6-18 0-28" stroke-width="9" opacity=".7"/></g><g class="puff b"><path d="M238 152c-9-13 9-22 0-36s6-18 0-28" stroke-width="9" opacity=".7"/></g></g>
+        </svg>
+        <figcaption>湯けむりの町の小さな宿</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 160 120" role="img" aria-label="障子と座卓のある和室のイラスト">
+          <path fill="#f2e6cf" d="M0 0h160v120H0z"/><path d="M0 0h160v10H0z" fill="#8a5a3a"/>
+          <path d="M18 18h84v58H18z" fill="#fffdf8" stroke="#8a5a3a" stroke-width="3"/><path d="M60 18v58" stroke="#8a5a3a" stroke-width="3"/><path d="M32 18v58M46 18v58M74 18v58M88 18v58M18 37h84M18 56h84" stroke="#c98f5c"/>
+          <path d="M116 18h30v58h-30z" fill="#dfe7ee"/><path d="M124 24h14v36h-14z" fill="#fffdf8"/><path d="M131 30q-5 6 0 11t0 12" fill="none" stroke="#b93d24" stroke-width="2.500" stroke-linecap="round"/>
+          <path d="M0 78h160v42H0z" fill="#b9bf8b"/><path d="M0 98h160M54 78L36 120M108 78l18 42" stroke="#6f7a4d" stroke-width="2"/>
+          <path d="M32 96h20v9H32zM108 96h20v9h-20z" fill="#b93d24"/><ellipse cx="80" cy="92" rx="30" ry="8" fill="#8a5a3a"/><path d="M58 96v11M102 96v11" stroke="#8a5a3a" stroke-width="4"/><path d="M67 86h8v5h-8zM86 86h8v5h-8z" fill="#fffdf8"/>
+        </svg>
+        <figcaption>くつろぎの和室</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 160 120" role="img" aria-label="貸切露天風呂につかるおさるの家族のイラスト">
+          <path fill="#263c5e" d="M0 0h160v120H0z"/><circle cx="132" cy="20" r="9" fill="#f3e2b0"/>
+          <path d="M0 34h160v40H0z" fill="#c98f5c"/><path d="M16 34v40M32 34v40M48 34v40M64 34v40M80 34v40M96 34v40M112 34v40M128 34v40M144 34v40" stroke="#a8713f" stroke-width="2"/><path d="M0 74h160v46H0z" fill="#566a8c"/>
+          <ellipse cx="80" cy="92" rx="70" ry="24" fill="#6b5d52"/><ellipse cx="80" cy="91" rx="59" ry="17" fill="#cfe3e6"/>
+          <use href="#saru" x="38" y="63" width="30" height="28"/><use href="#saru" x="92" y="63" width="30" height="28"/><use href="#saru" x="68" y="73" width="21" height="20"/><use href="#saru" x="84" y="80" width="16" height="15"/>
+          <path d="M34 90q46 5 92 0v5q-46 7-92 0z" fill="#cfe3e6"/>
+          <g fill="none" stroke="#fffdf8" stroke-linecap="round"><g class="puff c"><path d="M30 80c-8-12 8-20 0-32s6-16 0-26" stroke-width="8" opacity=".6"/></g><g class="puff"><path d="M130 80c-8-12 8-20 0-32s6-14 0-22" stroke-width="8" opacity=".6"/></g></g>
+        </svg>
+        <figcaption>貸切の家族風呂</figcaption>
+      </figure>
+    </div>
+    <p class="fine">イラストはイメージです。</p>
+    <a class="site" href="https://beppu-chikushin.com/" target="_blank" rel="noopener">公式サイトで写真を見る<span class="url">beppu-chikushin.com</span></a>
+
+    <h3 class="sub-h">宿の情報</h3>
+    <dl class="facts">
+      <dt>チェックイン</dt><dd>15:00〜22:00</dd>
+      <dt>チェックアウト</dt><dd>10:00まで</dd>
+      <dt>朝食</dt><dd>部屋食・8時固定（時間の変更はできません）</dd>
+      <dt>お風呂</dt><dd>貸切家族風呂3か所（内湯1・露天2）。24時間・無料</dd>
+      <dt>キャンセル</dt><dd>無料は2月16日まで</dd>
+    </dl>
+
+    <h3 class="sub-h">まわりの簡易マップ</h3>
+    <svg class="map" viewBox="0 0 340 290" role="img" aria-label="筑新のまわりの模式図。中心部に筑新、縁間、地獄蒸し工房鉄輪、鉄輪バス停があり、西の山側に海地獄、北東の高台に湯けむり展望台がある。筑新と縁間は徒歩数分">
+      <path fill="#dfe7ee" d="M0 0h340v290H0z"/>
+      <path d="M0 0h96Q70 26 40 34T0 62z" fill="#b9c6b0"/>
+      <rect x="92" y="98" width="238" height="164" rx="36" fill="#fbf4e6"/>
+      <g fill="none" stroke="#fffdf8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M46 152L126 172L262 60"/><path d="M126 172L160 222L268 222"/></g>
+      <path d="M232 156L167 215" fill="none" stroke="#b93d24" stroke-width="2.500" stroke-dasharray="2 6" stroke-linecap="round"/>
+      <text class="s" x="12" y="22">山側（西）</text><text class="s" x="328" y="280" text-anchor="end">海側（東）</text>
+      <text class="s" x="316" y="122" text-anchor="end">鉄輪温泉の中心部</text>
+      <circle cx="46" cy="152" r="9" fill="#4d6a90"/><text x="46" y="180" text-anchor="middle">海地獄</text>
+      <circle cx="262" cy="60" r="9" fill="#4d6a90"/><text x="262" y="40" text-anchor="middle">湯けむり展望台</text>
+      <rect x="117" y="163" width="18" height="18" rx="4" fill="#3a322c"/><text x="104" y="200">鉄輪バス停</text>
+      <circle cx="236" cy="152" r="14" fill="#b93d24" stroke="#fffdf8" stroke-width="3"/><text x="256" y="157" style="font-size:16px;fill:#b93d24">筑新</text>
+      <circle cx="160" cy="222" r="9" fill="#b93d24"/><text x="160" y="247" text-anchor="middle">縁間（夕食）</text>
+      <circle cx="268" cy="222" r="9" fill="#4d6a90"/><text x="268" y="247" text-anchor="middle">地獄蒸し工房鉄輪</text>
+      <text x="210" y="198" style="fill:#b93d24">徒歩数分</text>
+    </svg>
+    <p class="fine">模式図です。実際の位置は地図アプリで確認を。筑新と縁間（地熱観光ラボ縁間）は徒歩数分圏なので、夕食は歩いて行けます。</p>
+  </section>
+
+  <section id="budget" class="page">
+    <div class="sec-head">
+      <div class="badge" aria-hidden="true">予算</div>
+      <h2>予算の目安</h2>
+    </div>
+    <table>
+      <thead><tr><th scope="col">項目</th><th scope="col">金額</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><b>宿泊（筑新・朝食付き）</b><span>39,600円＋入湯税500円</span></th><td>40,100円</td></tr>
+        <tr><th scope="row"><b>コンサートチケット</b><span>1枚の値段。3歳からチケット必要、2歳以下は膝上可</span></th><td><span>A席 4,200円</span><span>B席 3,500円</span><span>C席 2,800円</span></td></tr>
+        <tr><th scope="row"><b>うみたまご</b><span>大人3,000円×2＋4歳1,000円</span></th><td>7,000円</td></tr>
+        <tr><th scope="row"><b>高崎山</b><span>大人500円×2</span></th><td>1,000円</td></tr>
+        <tr><th scope="row"><b>駐車場</b><span>高崎山・うみたまご共用</span></th><td>420円</td></tr>
+        <tr><th scope="row"><b>夕食（縁間）</b><span>地獄蒸しセット中心、家族での見込み</span></th><td>6,000〜<br>8,000円程度</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th scope="row">合計（チケット代を除く）</th><td>約54,500〜<br>56,500円</td></tr>
+      </tfoot>
+    </table>
+    <p class="fine">当選したら、チケット3枚分（大人2人と4歳）でA席12,600円、B席10,500円、C席8,400円が加わります。昼食・交通費・地獄めぐりの入場料などは含みません。</p>
+  </section>
+
+  <section id="items">
+    <div class="sec-head">
+      <div class="badge shu" aria-hidden="true"><svg><use href="#yu"/></svg></div>
+      <h2>持ち物とメモ</h2>
+    </div>
+
+    <div class="checks">
+      <h3 class="sub-h">持ち物</h3>
+      <ul>
+        <li><label><input type="checkbox" data-k="coat"><span>しっかりした防寒着<small>2月の鉄輪は寒い</small></span></label></li>
+        <li><label><input type="checkbox" data-k="gloves"><span>手袋</span></label></li>
+        <li><label><input type="checkbox" data-k="scarf"><span>マフラー</span></label></li>
+        <li><label><input type="checkbox" data-k="carrier"><span>抱っこ紐<small>坂道が多く、ベビーカーより便利</small></span></label></li>
+        <li><label><input type="checkbox" data-k="phone"><span>スマホ（電子チケット）<small>スマホ必須、スクリーンショット不可</small></span></label></li>
+        <li><label><input type="checkbox" data-k="bag"><span>食べ物やおもちゃをしまえるバッグ<small>高崎山で使う</small></span></label></li>
+      </ul>
+      <h3 class="sub-h">出発までに</h3>
+      <ul>
+        <li><label><input type="checkbox" data-k="result"><span>1月13日　コンサートの当落を確認</span></label></li>
+        <li><label><input type="checkbox" data-k="cancel"><span>2月16日　宿のキャンセル無料はこの日まで</span></label></li>
+      </ul>
+    </div>
+
+    <h3 class="sub-h">現地でのメモ</h3>
+    <ul class="tips">
+      <li><strong>朝食は8時固定（部屋食）</strong>。早めることも遅くすることもできない</li>
+      <li>高崎山では、食べ物やおもちゃを手に持たない。サルが寄ってくるので、バッグの中へ</li>
+      <li>コンサート会場には、おむつ替え・授乳所・ベビーカー置き場あり</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <svg class="top-wave" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 12q25 16 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0V0H0z" fill="#fbf4e6"/>
+  </svg>
+  <svg class="troop" viewBox="0 0 190 52" aria-hidden="true">
+    <use href="#saru" x="2" y="2" width="53" height="50"/><use href="#saru" x="62" y="17" width="37" height="35"/>
+    <use href="#saru" x="105" y="25" width="29" height="27"/><use href="#saru" x="137" y="2" width="53" height="50"/>
+  </svg>
+  <p>みんなで、いい湯の旅を。</p>
+</footer>
+
+<script>
+(function(){
+  // 端末内に保存。保存できない環境でも表示と操作はそのまま動く
+  var KEY='beppu-shiori-2027:';
+  function load(k){try{return localStorage.getItem(KEY+k)}catch(e){return null}}
+  function save(k,v){try{localStorage.setItem(KEY+k,v)}catch(e){}}
+
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function select(tab,focus){
+    tabs.forEach(function(t){
+      var on=t===tab;
+      t.setAttribute('aria-selected',on);
+      t.tabIndex=on?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+    });
+    if(focus)tab.focus();
+    save('plan',tab.id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){select(t)});
+    t.addEventListener('keydown',function(e){
+      var d={ArrowRight:1,ArrowLeft:-1}[e.key];
+      if(d){e.preventDefault();select(tabs[(i+d+tabs.length)%tabs.length],true)}
+    });
+  });
+  var saved=load('plan');
+  select(tabs.filter(function(t){return t.id===saved})[0]||tabs[0]);
+
+  document.querySelectorAll('.checks input').forEach(function(c){
+    var k='check-'+c.dataset.k;
+    c.checked=load(k)==='1';
+    c.addEventListener('change',function(){save(k,c.checked?'1':'0')});
+  });
+})();
+</script>
+</body>
+</html>
