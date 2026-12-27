@@ -284,21 +284,21 @@ footer p{font-family:var(--mincho);font-weight:600;font-size:1.15rem}
 
   /* 全パターンを横並びで表示 */
   .plan-lead{margin:0 0 3mm}
-  .panels{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+  .panels{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:2.5mm}
   .panel,.js .panel,.js .panel[hidden]{
-    display:block!important;margin:0;padding:4mm 3mm;border:1.2px solid var(--line);border-top:4px solid var(--ai);border-radius:0 0 4mm 4mm;
+    display:block!important;margin:0;padding:3mm 2mm;border:1.2px solid var(--line);border-top:4px solid var(--ai);border-radius:0 0 4mm 4mm;
   }
   .panel h3{font-size:11.5pt;margin-bottom:3mm}
-  .panel .tl{font-size:9.5pt}
-  .panel .tl li{column-gap:22px;padding-bottom:3mm;grid-template-columns:3.7em 1fr}
+  .panel .tl{font-size:9pt}
+  .panel .tl li{column-gap:22px;padding-bottom:2mm;grid-template-columns:3.7em 1fr}
   .panel .tl li::before{left:calc(3.7em + 10px)}
   .panel .tl li::after{left:calc(3.7em + 6px);top:4px;width:10px;height:10px;border-width:2px}
   .panel .tl li.main::after{left:calc(3.7em + 4px);top:2px;width:14px;height:14px}
   .panel .memo{font-size:9.5pt;padding:2.5mm 3mm;margin-top:3mm}
   #day2 .tl{padding:4mm 5mm}
-  #day2 .tl li{padding-bottom:2mm}
-  th,td{padding:1.4mm 0}
-  .checks label{padding:1.3mm 0}
+  #day2 .tl li{padding-bottom:1.5mm}
+  th,td{padding:1.1mm 0}
+  .checks label{padding:.9mm 0}
   .checks ul{display:grid;grid-template-columns:1fr 1fr;column-gap:8mm}
   .checks input{width:20px;height:20px}
   .tips li{padding-top:1mm;padding-bottom:1mm}
@@ -447,8 +447,9 @@ footer p{font-family:var(--mincho);font-weight:600;font-size:1.15rem}
         <div class="panel" role="tabpanel" id="plan-a" aria-labelledby="tab-a">
           <h3>パターンA　<span class="nb">午前の部に当選</span></h3>
           <ol class="tl">
-            <li><span class="t">7:30</span><div>佐賀出発<small>車で約2時間15分</small></div></li>
-            <li><span class="t">9:45頃</span><div>iichikoグランシアタ到着</div></li>
+            <li><span class="t">6:00頃</span><div>起床・身支度</div></li>
+            <li><span class="t">6:50</span><div>佐賀出発<small>車で約2時間15分。朝食は車の中で</small></div></li>
+            <li><span class="t">9:15頃</span><div>iichikoグランシアタ到着<small>開場 9:30、開演 10:30</small></div></li>
             <li class="main"><span class="t">10:30<i>〜11:30</i></span><div><b>コンサート</b></div></li>
             <li><span class="t">12:00</span><div>大分市内で昼食<small>とり天など</small></div></li>
             <li><span class="t">13:30</span><div>別府へ移動、鉄輪温泉街を散策<small>湯けむり展望台・足湯。行き先は<a href="#walk">散策候補</a>から</small></div></li>
@@ -456,6 +457,7 @@ footer p{font-family:var(--mincho);font-weight:600;font-size:1.15rem}
             <li><span class="t">17:30</span><div>縁間で地獄蒸しの夕食</div></li>
             <li><span class="t">19:30</span><div>宿に戻ってお風呂、早めに就寝</div></li>
           </ol>
+          <p class="memo"><b>メモ</b>途中の休憩はトイレ休憩のみ。途中トイレ休憩を入れても開場に間に合うように早めに出発</p>
         </div>
 
         <div class="panel" role="tabpanel" id="plan-b" aria-labelledby="tab-b">
@@ -490,16 +492,18 @@ footer p{font-family:var(--mincho);font-weight:600;font-size:1.15rem}
   <section id="day2">
     <div class="sec-head">
       <div class="badge" aria-hidden="true">2<br>日目</div>
-      <h2>地獄めぐりと海とおさる<span class="date">2月21日（日）</span></h2>
+      <h2>海の生きものとおさる<span class="date">2月21日（日）</span></h2>
     </div>
     <ol class="tl">
       <li class="main"><span class="t">8:00</span><div><b>筑新で朝食</b><small>和食御膳・部屋食</small><p class="memo fix"><b>朝食は8時固定</b>時間の変更はできないので、8時までに身支度を</p></div></li>
-      <li><span class="t">9:30</span><div>チェックアウト、地獄めぐりを軽く1か所<small>海地獄がおすすめ</small></div></li>
-      <li class="main"><span class="t">11:00</span><div><b>うみたまご 着</b><small>大分マリーンパレス水族館。鉄輪から車で約25分</small><small>入館料：大人3,000円、4歳1,000円、3歳以下無料</small><p class="memo"><b>パフォーマンス</b>セイウチやイルカは午後の回（イルカ14:00など）に合わせる。14:00の回を見るなら、高崎山はそのあと14:30頃から。当日の時刻は公式サイトか館内で確認</p></div></li>
-      <li><span class="t">13:00</span><div>昼食</div></li>
-      <li class="main"><span class="t">14:00</span><div><b>高崎山自然動物園</b><small>うみたまごの向かい。駐車場は共用で420円</small><small>サルッコモノレールで坂を上れる</small><small>入園料：大人500円、未就学児無料</small></div></li>
-      <li><span class="t">15:30</span><div>出発</div></li>
-      <li><span class="t">18:00頃</span><div>佐賀着</div></li>
+      <li><span class="t">9:15</span><div>チェックアウト・出発<small>少し余裕を見た時刻。うみたまごへ直行</small></div></li>
+      <li class="main"><span class="t">9:45頃</span><div><b>うみたまご 着</b><small>大分マリーンパレス水族館。鉄輪から車で約25〜30分</small><small>開館直後の空いているうちに回る</small><small>入館料：大人3,000円、4歳1,000円、3歳以下無料</small></div></li>
+      <li><span class="t">10:00</span><div>セイウチのパフォーマンス</div></li>
+      <li><span class="t">11:00</span><div>イルカのパフォーマンス<small>セイウチもイルカも、当日の時刻は公式サイトか館内で確認</small></div></li>
+      <li><span class="t">11:30</span><div>少し早めの昼食<p class="memo"><b>メモ</b>昼食どきは子供がぐずりやすい（美ら海水族館で体験済み）ので、混む前に早めに済ませる</p></div></li>
+      <li class="main"><span class="t">13:00</span><div><b>高崎山自然動物園</b><small>うみたまごの向かい。駐車場は共用で420円</small><small>サルッコモノレールで坂を上れる</small><small>入園料：大人500円、未就学児無料</small></div></li>
+      <li><span class="t">14:30</span><div>出発</div></li>
+      <li><span class="t">17:00頃</span><div>佐賀着</div></li>
     </ol>
   </section>
 
@@ -508,12 +512,12 @@ footer p{font-family:var(--mincho);font-weight:600;font-size:1.15rem}
       <div class="badge shu" aria-hidden="true">散策</div>
       <h2>鉄輪・別府 <span class="nb">散策候補</span></h2>
     </div>
-    <p class="intro">パターンAの午後の散策や、時間が余ったときの候補です。全部は回らず、気分と天気で1〜2か所を。</p>
+    <p class="intro">1日目の午後に時間があれば、の候補です。地獄めぐり（海地獄・血の池地獄・龍巻地獄）もここから。全部は回らず、気分と天気で1〜2か所を。</p>
     <ul class="spots">
       <li><h3>湯けむり展望台</h3><p>鉄輪の湯けむりを一望できる高台。夕方が特にきれい。無料</p><dl><dt>所要</dt><dd>約15〜20分</dd><dt>子連れ</dt><dd>高台で風が冷たいので、上着を着せてから外へ</dd></dl></li>
       <li><h3>鉄輪温泉街 湯けむり散策</h3><p>いでゆ坂、共同浴場、蒸し湯の風景を眺めながら歩く</p><dl><dt>所要</dt><dd>約30〜60分</dd><dt>子連れ</dt><dd>坂道が多いので1歳は抱っこ紐で。湯気の出ている所は熱いので手をつなぐ</dd></dl></li>
       <li><h3>地獄蒸し工房鉄輪</h3><p>温泉の蒸気で食材を蒸す体験。10:00〜19:00、釜の最終受付は18:00</p><dl><dt>所要</dt><dd>約60分（混雑時は待ち時間も）</dd><dt>子連れ</dt><dd>釜と蒸気はとても熱いので、蒸すのは大人の役。夕食も地獄蒸しなので、ここは軽めに</dd></dl></li>
-      <li><h3>海地獄</h3><p>コバルトブルーの池。地獄めぐりの代表</p><dl><dt>所要</dt><dd>約30〜40分</dd><dt>子連れ</dt><dd>池は熱湯なので柵から手を出さない。2日目の朝の1か所にも</dd></dl></li>
+      <li><h3>海地獄</h3><p>コバルトブルーの池。地獄めぐりの代表</p><dl><dt>所要</dt><dd>約30〜40分</dd><dt>子連れ</dt><dd>池は熱湯なので柵から手を出さない。1日目の午後に時間があれば</dd></dl></li>
       <li><h3>血の池地獄</h3><p>赤い池。売店の血の池軟膏が名物</p><dl><dt>所要</dt><dd>約20〜30分</dd><dt>子連れ</dt><dd>鉄輪の中心部からは離れているので車で。龍巻地獄とセットに</dd></dl></li>
       <li><h3>龍巻地獄</h3><p>間欠泉。噴出は約30〜40分間隔</p><dl><dt>所要</dt><dd>約20〜50分（噴出待ちしだい）</dd><dt>子連れ</dt><dd>待つあいだの飲み物やおもちゃがあると安心</dd></dl></li>
       <li><h3>ひょうたん温泉</h3><p>家族風呂・砂湯・蒸し湯がそろう日帰り入浴</p><dl><dt>所要</dt><dd>約60〜90分</dd><dt>子連れ</dt><dd>家族風呂なら4人で気兼ねなく。砂湯と蒸し湯は、子どもが利用できるか受付で確認</dd></dl></li>
@@ -616,7 +620,7 @@ footer p{font-family:var(--mincho);font-weight:600;font-size:1.15rem}
         <tr><th scope="row">合計（チケット代を除く）</th><td>約54,500〜<br>56,500円</td></tr>
       </tfoot>
     </table>
-    <p class="fine">当選したら、チケット3枚分（大人2人と4歳）でA席12,600円、B席10,500円、C席8,400円が加わります。昼食・交通費・地獄めぐりの入場料などは含みません。</p>
+    <p class="fine">当選したら、チケット3枚分（大人2人と4歳）でA席12,600円、B席10,500円、C席8,400円が加わります。昼食・車内でとる朝食（パターンA）・交通費と、1日目に地獄めぐりへ寄る場合の入場料などは含みません。</p>
   </section>
 
   <section id="items">
@@ -634,6 +638,7 @@ footer p{font-family:var(--mincho);font-weight:600;font-size:1.15rem}
         <li><label><input type="checkbox" data-k="carrier"><span>抱っこ紐<small>坂道が多く、ベビーカーより便利</small></span></label></li>
         <li><label><input type="checkbox" data-k="phone"><span>スマホ（電子チケット）<small>スマホ必須、スクリーンショット不可</small></span></label></li>
         <li><label><input type="checkbox" data-k="bag"><span>食べ物やおもちゃをしまえるバッグ<small>高崎山で使う</small></span></label></li>
+        <li><label><input type="checkbox" data-k="breakfast"><span>車の中で食べる朝食と飲み物<small>パターンA（午前の部）の1日目の朝に</small></span></label></li>
       </ul>
       <h3 class="sub-h">出発までに</h3>
       <ul>
